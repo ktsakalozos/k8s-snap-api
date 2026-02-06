@@ -1,4 +1,4 @@
-module github.com/canonical/k8s-snap-api
+module github.com/ktsakalozos/k8s-snap-api
 
 go 1.24.0
 

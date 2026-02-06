@@ -3,7 +3,7 @@ package apiv1
 import (
 	"fmt"
 
-	"github.com/canonical/k8s-snap-api/internal/util"
+	"github.com/ktsakalozos/k8s-snap-api/internal/util"
 	"gopkg.in/yaml.v2"
 )
 
@@ -18,6 +18,8 @@ type UserFacingClusterConfig struct {
 	LoadBalancer LoadBalancerConfig `json:"load-balancer,omitempty" yaml:"load-balancer,omitempty"`
 	// Configuration options for the local-storage feature.
 	LocalStorage LocalStorageConfig `json:"local-storage,omitempty" yaml:"local-storage,omitempty"`
+	// Configuration options for the rook feature.
+	Rook RookConfig `json:"rook,omitempty" yaml:"rook,omitempty"`
 	// Configuration options for the gateway feature.
 	Gateway GatewayConfig `json:"gateway,omitempty" yaml:"gateway,omitempty"`
 	// Configuration options for the metric server feature.
@@ -137,6 +139,18 @@ func (c LocalStorageConfig) GetEnabled() bool         { return util.Deref(c.Enab
 func (c LocalStorageConfig) GetLocalPath() string     { return util.Deref(c.LocalPath) }
 func (c LocalStorageConfig) GetReclaimPolicy() string { return util.Deref(c.ReclaimPolicy) }
 func (c LocalStorageConfig) GetDefault() bool         { return util.Deref(c.Default) }
+
+type RookConfig struct {
+	// Determines if the feature should be enabled.
+	// If omitted defaults to `false`.
+	Enabled *bool `json:"enabled,omitempty" yaml:"enabled,omitempty"`
+	// Determines if the storage class should be set as default.
+	// If omitted defaults to `true`
+	Default *bool `json:"default,omitempty" yaml:"default,omitempty"`
+}
+
+func (c RookConfig) GetEnabled() bool { return util.Deref(c.Enabled) }
+func (c RookConfig) GetDefault() bool { return util.Deref(c.Default) }
 
 type NetworkConfig struct {
 	// Determines if the feature should be enabled.

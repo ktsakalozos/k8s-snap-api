@@ -15,4 +15,5 @@ type ClusterStatus struct {
 	Gateway       FeatureStatus `json:"gateway,omitempty" yaml:"gateway,omitempty"`
 	MetricsServer FeatureStatus `json:"metrics-server,omitempty" yaml:"metrics-server,omitempty"`
 	LocalStorage  FeatureStatus `json:"local-storage,omitempty" yaml:"local-storage,omitempty"`
+	Rook          FeatureStatus `json:"rook,omitempty" yaml:"rook,omitempty"`
 }

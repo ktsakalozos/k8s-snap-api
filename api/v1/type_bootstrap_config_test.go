@@ -3,7 +3,7 @@ package apiv1_test
 import (
 	"testing"
 
-	apiv1 "github.com/canonical/k8s-snap-api/api/v1"
+	apiv1 "github.com/ktsakalozos/k8s-snap-api/api/v1"
 	. "github.com/onsi/gomega"
 	"gopkg.in/yaml.v2"
 )
