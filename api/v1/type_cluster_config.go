@@ -3,7 +3,7 @@ package apiv1
 import (
 	"fmt"
 
-	"github.com/ktsakalozos/k8s-snap-api/internal/util"
+	"github.com/canonical/k8s-snap-api/internal/util"
 	"gopkg.in/yaml.v2"
 )
 

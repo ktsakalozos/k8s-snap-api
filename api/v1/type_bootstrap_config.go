@@ -1,6 +1,6 @@
 package apiv1
 
-import "github.com/ktsakalozos/k8s-snap-api/internal/util"
+import "github.com/canonical/k8s-snap-api/internal/util"
 
 // BootstrapConfig is used to seed cluster configuration when bootstrapping a new cluster.
 type BootstrapConfig struct {
